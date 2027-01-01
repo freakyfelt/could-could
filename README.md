@@ -7,7 +7,7 @@ could-could is yet another authorization library built atop [JsonLogic](https://
 - Generates the set of policies ahead of time for predictable performance
 - Provides for both `allow` and `deny` constraints. `deny` constraints will always take precedence
 - Allows for a context to be provided when evaluating the policy, allowing for more complex conditional logic
-- Uses a portable [JSONSchema](./schemas/resource-policy-2023-02.schema.json) for validating the shape of the policies
+- Uses a portable [JSONSchema](./schemas/policy-2023-02.schema.json) for validating the shape of the policies
 - Can extend JsonLogic with custom functions if needed (not recommended as you will need to implement the same functions in each consumer of the policy)
 
 ## Terms
@@ -108,7 +108,16 @@ JsonLogic supports adding custom boolean evaluators by using `JsonLogic.add_oper
 
 ## Contributing
 
-This library is mostly a proof of concept, but if you find it useful definitely fork and submit a PR against this repository. The project uses `prettier` and `jest` for linting and testing respectively. You can run tests, linting, and build by using `npm run release`.
+This library is mostly a proof of concept, but if you find it useful definitely fork and submit a PR against this repository.
+
+From a fresh clone, use Node.js 22.18.0 or newer (see [.nvmrc](./.nvmrc)) and run:
+
+```sh
+npm ci
+npm run ci
+```
+
+This matches the GitHub Actions workflow. It checks types, runs the Node.js test runner via `tsx`, checks linting and formatting with ESLint and Prettier, and validates the package build.
 
 The package is broken into four major areas: the validator, the parser, the store, and the resolver.
 
